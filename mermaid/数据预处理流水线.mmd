@@ -1,0 +1,26 @@
+flowchart TB
+    %% 阶段一：数据提取
+    subgraph extract["① 文本提取"]
+        A[ZIP / PDF 压缩包]:::input --> B[01_extract_pdfs.py]:::process
+        B --> C[原始文本 .txt]:::output
+    end
+
+    %% 阶段二：结构化解析
+    subgraph parse["② 结构化解析"]
+        C --> D[02_parse_script.py]:::process
+        D --> E[结构化 JSON]:::output
+    end
+
+    %% 阶段三：元数据聚合
+    subgraph meta["③ 元数据聚合"]
+        E --> F[03_build_metadata.py]:::process
+        F --> G[聚合元数据]:::output
+    end
+
+    %% 样式定义
+    classDef input fill:#e7f5ff,stroke:#1971c2,stroke-width:2px,color:#1971c2,rx:12px
+    classDef process fill:#ffe3e3,stroke:#c92a2a,stroke-width:2px,color:#c92a2a,rx:12px
+    classDef output fill:#d3f9d8,stroke:#2f9e44,stroke-width:2px,color:#2f9e44,rx:12px
+    classDef subgraphStyle fill:transparent,stroke:#b99b7d,stroke-width:2px,color:#e5c99b,rx:14px
+
+    class extract,parse,meta subgraphStyle

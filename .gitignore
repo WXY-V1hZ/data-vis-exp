@@ -7,3 +7,4 @@ docs/
 .venv
 providers.json
 scripts/__pycache__/
+.claude
