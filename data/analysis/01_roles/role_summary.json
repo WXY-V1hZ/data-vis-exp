@@ -1,0 +1,19 @@
+{
+  "total_character_records": 18335,
+  "annotated_records": 7499,
+  "inferred_records": 10836,
+  "role_distribution": {
+    "生": 5396,
+    "净": 2322,
+    "丑": 3249,
+    "未知": 5246,
+    "旦": 2122
+  },
+  "method_distribution": {
+    "source_annotation": 7499,
+    "cross_play_name_prior": 4298,
+    "fallback": 5173,
+    "name_keyword_rule": 1365
+  },
+  "source_proxy_note": "当前数据未提供统一创作年代；此处使用数据来源批次作为跨时期/跨来源比较代理。"
+}

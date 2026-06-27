@@ -1,0 +1,9 @@
+京剧剧本/
+data/parsed/
+data/raw_texts/
+inst.md
+AGENTS.md
+docs/
+.venv
+providers.json
+scripts/__pycache__/

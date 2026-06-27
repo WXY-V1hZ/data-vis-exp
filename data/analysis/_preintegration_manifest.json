@@ -1,0 +1,46 @@
+{
+  "scope": "tasks_1_to_4_only",
+  "total_plays": 1473,
+  "outputs": {
+    "roles": {
+      "rows": 18335,
+      "files": [
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\01_roles\\character_roles.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\01_roles\\role_distribution_by_source.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\01_roles\\role_feature_patterns.json",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\01_roles\\role_summary.json"
+      ]
+    },
+    "networks": {
+      "rows": 1473,
+      "files": [
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\02_networks\\play_network_metrics.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\02_networks\\genre_network_metrics.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\02_networks\\sample_networks.json",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\02_networks\\all_networks_echarts.json"
+      ]
+    },
+    "themes": {
+      "rows": 1473,
+      "files": [
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\03_themes\\play_themes.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\03_themes\\theme_cooccurrence.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\03_themes\\theme_patterns.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\03_themes\\theme_summary.json"
+      ]
+    },
+    "narrative": {
+      "rows": 1473,
+      "files": [
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\04_narrative\\play_narrative_metrics.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\04_narrative\\narrative_patterns.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\04_narrative\\genre_narrative_patterns.csv",
+        "C:\\Users\\v1hz\\Desktop\\VIS\\data\\analysis\\04_narrative\\narrative_profiles.json"
+      ]
+    }
+  },
+  "notes": [
+    "未执行任务五的多维联动与交互系统集成。",
+    "创作年代字段暂缺，任务一的演变分析使用来源批次作为代理分组。"
+  ]
+}

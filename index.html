@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>戏韵万象 · 京剧数据可视分析</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand-block">
+          <p class="kicker">Peking Opera Script Atlas</p>
+          <h1>戏韵万象</h1>
+          <p class="subtitle">角色行当、关系网络、主题结构与叙事节奏的可交互分析工作台</p>
+        </div>
+        <div class="stat-ribbon" aria-label="数据集总览">
+          <div class="stat-card">
+            <span id="statPlays">--</span>
+            <small>剧本</small>
+          </div>
+          <div class="stat-card">
+            <span id="statRoles">--</span>
+            <small>角色记录</small>
+          </div>
+          <div class="stat-card">
+            <span id="statThemes">--</span>
+            <small>主题类型</small>
+          </div>
+          <div class="stat-card">
+            <span id="statPatterns">--</span>
+            <small>叙事模式</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="filter-band" aria-label="全局筛选">
+        <label class="search-box">
+          <span>检索剧目</span>
+          <input id="searchInput" type="search" placeholder="输入剧名、角色或编号" />
+        </label>
+        <label>
+          <span>题材</span>
+          <select id="genreFilter"></select>
+        </label>
+        <label>
+          <span>主题</span>
+          <select id="themeFilter"></select>
+        </label>
+        <label>
+          <span>叙事模式</span>
+          <select id="patternFilter"></select>
+        </label>
+        <label>
+          <span>来源</span>
+          <select id="sourceFilter"></select>
+        </label>
+        <button id="resetFilters" type="button">重置筛选</button>
+      </section>
+
+      <main class="dashboard">
+        <aside class="side-panel">
+          <div class="panel-heading">
+            <p>剧目索引</p>
+            <strong id="filteredCount">--</strong>
+          </div>
+          <div id="playList" class="play-list" aria-label="筛选后的剧目列表"></div>
+        </aside>
+
+        <section class="workspace">
+          <nav class="tabs" aria-label="分析视图">
+            <button class="tab active" data-view="overview" type="button">总览</button>
+            <button class="tab" data-view="roles" type="button">角色行当</button>
+            <button class="tab" data-view="networks" type="button">关系网络</button>
+            <button class="tab" data-view="themes" type="button">主题结构</button>
+            <button class="tab" data-view="narrative" type="button">叙事节奏</button>
+            <button class="tab" data-view="integrated" type="button">综合联动</button>
+          </nav>
+
+          <section class="view active" id="view-overview">
+            <div class="hero-grid">
+              <article class="thesis-panel">
+                <p class="panel-label">综合观察</p>
+                <h2 id="overviewTitle">把舞台上的人物、主题与节奏放到同一张谱面上。</h2>
+                <p id="overviewCopy">
+                  左侧筛选任意题材、主题或叙事模式，所有图表会同步收束；点击剧目后，可查看它的角色关系、主题组合与剧情强度曲线。
+                </p>
+                <div class="ink-line"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>选中剧目画像</span>
+                  <small>网络 / 主题 / 叙事指标</small>
+                </header>
+                <div id="genreChart" class="chart"></div>
+              </article>
+            </div>
+            <div class="chart-grid two">
+              <article class="chart-card">
+                <header>
+                  <span>主题组合排行</span>
+                  <small>Top 12</small>
+                </header>
+                <div id="themePatternChart" class="chart"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>叙事模式分布</span>
+                  <small>20 段强度曲线归类</small>
+                </header>
+                <div id="narrativePatternChart" class="chart"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-roles">
+            <div class="chart-grid two">
+              <article class="chart-card wide">
+                <header>
+                  <span>选中剧目的行当台词量</span>
+                  <small>按角色行当聚合对白数</small>
+                </header>
+                <div id="roleSourceChart" class="chart tall"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>选中剧目的行当构成</span>
+                  <small>生 / 旦 / 净 / 丑 / 未知</small>
+                </header>
+                <div id="rolePieChart" class="chart tall"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-networks">
+            <div class="chart-grid network-layout">
+              <article class="chart-card network-card">
+                <header>
+                  <span id="networkTitle">角色关系网络</span>
+                  <small>相邻对白构边，边权为互动频次</small>
+                </header>
+                <div id="networkGraph" class="chart network-chart"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>主要互动关系</span>
+                  <small>当前剧目边权 Top 12</small>
+                </header>
+                <div id="networkMetricChart" class="chart tall"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-themes">
+            <div class="chart-grid two">
+              <article class="chart-card">
+                <header>
+                  <span>主题共现网络</span>
+                  <small>共同进入 Top 3 的主题</small>
+                </header>
+                <div id="themeGraph" class="chart tall"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>主题与题材对应</span>
+                  <small>当前筛选样本</small>
+                </header>
+                <div id="themeGenreChart" class="chart tall"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-narrative">
+            <div class="chart-grid two">
+              <article class="chart-card wide">
+                <header>
+                  <span id="timelineTitle">剧本叙事强度曲线</span>
+                  <small>20 个等距窗口，起承转合四阶段</small>
+                </header>
+                <div id="timelineChart" class="chart tall"></div>
+              </article>
+              <article class="chart-card">
+                <header>
+                  <span>题材 × 叙事模式</span>
+                  <small>交叉统计</small>
+                </header>
+                <div id="genreNarrativeChart" class="chart tall"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-integrated">
+            <article class="linkage-stage">
+              <div class="fan-strip" id="fanStrip" aria-label="综合联动路径"></div>
+              <div>
+                <p class="panel-label">综合联动</p>
+                <h2 id="integratedTitle">从主题进入角色网络，再落到叙事节奏。</h2>
+                <p id="integratedCopy">
+                  每个折面代表一类主题组合。选择筛选条件后，折面会重排，右侧散点图显示这些剧目在“网络密度 × 剧情强度”中的位置。
+                </p>
+              </div>
+            </article>
+            <div class="chart-grid two">
+              <article class="chart-card wide">
+                <header>
+                  <span>网络密度 × 剧情强度</span>
+                  <small>点大小表示角色节点数</small>
+                </header>
+                <div id="integratedScatter" class="chart tall"></div>
+              </article>
+              <article class="insight-card">
+                <header>
+                  <span>当前筛选洞察</span>
+                  <small>自动聚合</small>
+                </header>
+                <div id="insightText" class="insight-text"></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <aside class="detail-panel">
+          <div class="panel-heading">
+            <p>剧目详情</p>
+            <strong id="detailId">--</strong>
+          </div>
+          <h3 id="detailTitle">选择一个剧目</h3>
+          <div id="detailTags" class="tag-row"></div>
+          <dl class="metric-list">
+            <div>
+              <dt>中心角色</dt>
+              <dd id="detailTop">--</dd>
+            </div>
+            <div>
+              <dt>网络密度</dt>
+              <dd id="detailDensity">--</dd>
+            </div>
+            <div>
+              <dt>主题组合</dt>
+              <dd id="detailTheme">--</dd>
+            </div>
+            <div>
+              <dt>叙事模式</dt>
+              <dd id="detailNarrative">--</dd>
+            </div>
+          </dl>
+          <div class="mini-section">
+            <p>四阶段强度</p>
+            <div class="phase-bars" id="phaseBars"></div>
+          </div>
+        </aside>
+      </main>
+
+      <div id="loading" class="loading">
+        <div class="seal"></div>
+        <p>正在铺开剧本谱系...</p>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
